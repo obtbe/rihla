@@ -9,7 +9,7 @@ import {
   Users,
 } from 'lucide-react';
 import { fr } from '../i18n/fr';
-import { getActiveSession } from '../lib/api';
+import { api } from '../lib/api';
 import {
   exportGroupsExcel,
   exportManifestExcel,
@@ -43,15 +43,8 @@ export const ExportsView: React.FC<ExportsViewProps> = ({ workspace }) => {
     : [];
 
   const handleAgencyBackup = async () => {
-    const { userId, agencyId } = getActiveSession();
-    const res = await fetch('/api/export/agency-backup', {
-      headers: {
-        'x-user-id': userId,
-        'x-agency-id': agencyId,
-      },
-    });
-    if (!res.ok) return;
-    const blob = await res.blob();
+    const data = await api.exportAgencyBackup();
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
