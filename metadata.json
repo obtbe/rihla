@@ -1,0 +1,6 @@
+{
+  "name": "Rihla",
+  "description": "Plateforme de gestion des pèlerins Hajj et Umrah pour les agences de voyages au Mali et en Afrique de l'Ouest.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
